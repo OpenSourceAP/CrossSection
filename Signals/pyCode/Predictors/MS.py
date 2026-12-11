@@ -449,7 +449,7 @@ for v in ["tempMS"]:
         [
             pl.when(
                 pl.col("time_avail_m").dt.month()
-                != ((pl.col("datadate").dt.month() + 6) % 12)
+                != (((pl.col("datadate").dt.month() + 5) % 12) + 1)
             )
             .then(pl.lit(None))
             .otherwise(pl.col(v))
