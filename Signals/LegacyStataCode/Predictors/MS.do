@@ -104,7 +104,7 @@ gen tempMS = m1 + m2 + m3 + m4 + m5 + m6 + m7 + m8
 * timing is confusing compared to OP because of the mix of annual and quarterly
 * data with different lags.  This approach gets t-stats closest to op
 foreach v of varlist tempMS {
-	replace `v' = . if month(dofm(time_avail_m)) != mod(month(datadate)+6,12)	
+	replace `v' = . if month(dofm(time_avail_m)) != mod(month(datadate)+5,12)+1	
 	bysort permno: replace `v'= `v'[_n-1] if missing(`v') & _n > 1
 }
 
